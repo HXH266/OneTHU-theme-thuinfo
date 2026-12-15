@@ -1,0 +1,16 @@
+{
+  "id": "onethu.theme.thuinfo",
+  "name": "THUInfo 主题",
+  "version": "2.0.0",
+  "author": "HXH266",
+  "description": "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、首页日程概览与倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势。",
+  "repo": "HXH266/OneTHU-theme-thuinfo",
+  "entry": "plugin.js",
+  "tags": [
+    "主题",
+    "配色",
+    "THUInfo",
+    "清华信息助手",
+    "自动暗色"
+  ]
+}
