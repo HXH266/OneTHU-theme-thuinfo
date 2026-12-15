@@ -30,7 +30,7 @@
 
 - `plugin.js`：插件本体（`manifest` + `theme` + 默认导出 `activate`，单文件 ES 模块）
 - `manifest.json`：与模块内 `manifest` 一致的清单（文件夹 / 压缩包导入用）
-- `test.mjs`：离线自检（`node test.mjs`，434 项断言：清单、令牌白名单、light.ts 原值保真、自动暗色覆盖、对比度、logo、CSS 作用域、手势守卫）
+- `test.mjs`：离线自检（`node test.mjs`，435 项断言：清单、令牌白名单、light.ts 原值保真、自动暗色覆盖、对比度、logo、CSS 作用域、手势守卫）
 - `MARKET-ENTRY.json`：OneTHU-Market `registry.json` 待追加条目模板
 - `package.json`、`LICENSE`（MIT）
 
