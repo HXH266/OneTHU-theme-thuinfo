@@ -36,7 +36,7 @@ const HOME_SCOPE = SCOPE + "[data-og-scheme]";
 export const manifest = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.0.0",
+  version: "2.1.0",
   author: "HXH266",
   category: "theme",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
@@ -47,7 +47,7 @@ export const manifest = {
 export const theme = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.0.0",
+  version: "2.1.0",
   author: "HXH266",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
 
@@ -990,6 +990,169 @@ export const theme = {
   /* ── 单主题自动明暗：系统深色时把 OneGUI 语义令牌覆写为 THUInfo dark 调色板 ──
      （宿主目前一个插件只保留一个主题 id；这里用 prefers-color-scheme 在同一个主题里完成亮/暗切换，
      全部用 !important 压过 OneGUI 写在 :root 上的行内 --og-* 变量） */
+
+/* ── 其他页面 info 化（课程 / 待办 / 信息 / 生活 / 全部作业 等） ── */
+/* 隐藏分段导航条下方的灰色滚动指示条（桌面端保留） */
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .seg-ov .seg-indi {
+  display: none !important;
+}
+/* 卡片统一为 info 式白卡：无描边、无投影、12px 圆角（首页有独立皮肤，不受影响） */
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel:not(.is-home-canvas) .og-surface.og-card,
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel:not(.is-home-canvas) .card {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+}
+/* 表格：表头去灰底，改为 info 式轻量列头 + 发丝分隔 */
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel:not(.is-home-canvas) .data-table th {
+  background: transparent !important;
+  color: var(--text-3) !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-1) 8%, transparent) !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel:not(.is-home-canvas) .data-table td {
+  border-bottom-color: color-mix(in srgb, var(--text-1) 6%, transparent) !important;
+}
+/* 待办页：作业轮播（圆点 + 扇形叠卡）拉平为 info 式倒计时列表，与首页倒计时提醒同款 */
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap {
+  background: var(--surface) !important;
+  border-radius: 12px !important;
+  padding: 12px 18px !important;
+  margin: 6px 0 12px !important;
+  box-sizing: border-box !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-carousel-row {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-dots {
+  display: none !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-carousel {
+  position: static !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: 0 !important;
+  width: auto !important;
+  overflow: visible !important;
+  gap: 0 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  touch-action: auto !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title ddl" "course ddl";
+  column-gap: 14px;
+  row-gap: 2px;
+  align-items: center;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 10px 0 10px 16px !important;
+  transform: none !important;
+  opacity: 1 !important;
+  z-index: auto !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid color-mix(in srgb, var(--text-1) 10%, transparent) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  overflow: visible !important;
+  transition: none !important;
+  will-change: auto !important;
+  cursor: default !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card:first-child {
+  border-top: 0 !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 4px;
+  background: #f067bb;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card:nth-child(2)::before { background: #00a6f2; }
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card:nth-child(3)::before { background: #ff9900; }
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card:nth-child(4)::before { background: #7d7aea; }
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card-head { display: contents !important; }
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card-actions { display: none !important; }
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card-foot { display: contents !important; }
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card-tags { display: none !important; }
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card-title {
+  grid-area: title;
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--text-1) !important;
+  line-height: 1.35 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card-course {
+  grid-area: course;
+  min-width: 0;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--text-2) !important;
+  line-height: 1.35 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card-ddl {
+  grid-area: ddl;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 2px !important;
+  color: var(--text-2) !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card-ddl-big {
+  font-family: var(--font-mono) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: var(--text-1) !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card-ddl-sub {
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  opacity: 1 !important;
+  color: var(--text-2) !important;
+  line-height: 1.35 !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card-ddl.task-ddl-red,
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card-ddl.task-ddl-amber,
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card-ddl.task-ddl-blue,
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap .hw-card-ddl.task-ddl-gray {
+  color: var(--text-2) !important;
+}
+
+
+/* 设置面板顶部标签：选中项用实心主题紫（与底栏 / 筛选分段条一致） */
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .settings-panel .settings-seg-item.is-active {
+  background: var(--accent) !important;
+  color: #FFFFFF !important;
+}
+
   @media (prefers-color-scheme: dark) {
     :root[data-theme="onethu.theme.thuinfo"] {
       color-scheme: dark !important;

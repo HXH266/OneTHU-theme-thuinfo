@@ -176,7 +176,7 @@ ok("首页皮肤把快捷条改为白底描边胶囊", /\.oneshot-button\s*\{[^}
 ok("移动端把 OneShot 做成贴底标签栏（含课表页收起态）", /\.is-phone \.explorer-shell:not\(\.is-simple\) \.oneshot,[\s\S]*?bottom:\s*0 !important/.test(css) && css.includes('.oneshot.is-schedule .oneshot-slots-wrap'));
 ok("移动端隐藏标签页与 OneGO! 底部按钮", css.includes('.ex-bbar #ex-bbar-tabs-btn') && css.includes('.ex-bbar #ex-bbar-onego-btn') && /#ex-bbar-tabs-btn[\s\S]*?display:\s*none !important/.test(css));
 ok("移动端 OH 搜索胶囊改为平铺搜索条", css.includes('.ex-bbar .ex-bbar-center') && css.includes('.ex-bbar .ohx-capsule'));
-ok("移动端样式只作用于非简洁壳（.explorer-shell:not(.is-simple)）", rules.every(([, sel]) => sel.split(",").filter((p) => p.includes(".is-phone")).every((p) => p.includes(".explorer-shell:not(.is-simple)") || p.includes(".schedule-") || p.includes(".og-tabs"))));
+ok("移动端样式只作用于非简洁壳（.explorer-shell:not(.is-simple)）", rules.every(([, sel]) => sel.split(",").filter((p) => p.includes(".is-phone")).every((p) => p.includes(".explorer-shell:not(.is-simple)") || p.includes(".schedule-") || p.includes(".og-tabs") || p.includes(".seg-") || p.includes(".settings-"))));
 ok("日程页隐藏竖向列线与今日列底色", /\.schedule-col\s*\{[^}]*border-left:\s*0 !important/.test(css) && /\.schedule-col\.is-today\s*\{[^}]*background:\s*transparent !important/.test(css));
 ok("日程页只保留整点横线（隐藏半小时线）", /\.schedule-grid-line\s*\{[^}]*display:\s*none !important/.test(css) && /\.schedule-grid-line\.is-hour\s*\{[^}]*display:\s*block !important/.test(css));
 ok("日程页隐藏当前时刻红线", /\.schedule-now\s*\{[^}]*display:\s*none !important/.test(css));
@@ -194,6 +194,10 @@ ok("设置标签用 ::before，不占用宿主 .og-btn::after 状态层", !css.i
 ok("移动端底栏中间只保留 3 个快捷入口（隐藏第 1 / 第 5 个）", css.includes('.oneshot > .oneshot-button:nth-child(1)') && css.includes('.oneshot > .oneshot-button:nth-child(5)') && css.includes('.oneshot-slots > .oneshot-button:nth-child(5)'));
 ok("移动端隐藏顶栏占位并让内容上移", /\.is-phone \.explorer-shell:not\(\.is-simple\) > \.explorer-topbar\s*\{[^}]*height:\s*0 !important/.test(css) && /\.is-phone \.explorer-shell:not\(\.is-simple\) > \.explorer-content\s*\{[^}]*padding-top:\s*calc\(var\(--og-safe-top/.test(css));
 ok("移动端分段导航条单行横滑且选中态实心紫", css.includes(".og-tabs.og-tabs--segmented") && css.includes("flex-wrap: nowrap !important") && css.includes("> .og-tabs-indicator") && css.includes("background: var(--accent) !important"));
+ok("其他页面使用 info 式无描边白卡（12px 圆角）", css.includes(".explorer-panel:not(.is-home-canvas) .og-surface.og-card") && css.includes("border-color: transparent !important") && css.includes("border-radius: 12px !important"));
+ok("信息/生活页隐藏灰色滚动指示条", css.includes(".seg-ov .seg-indi") && /\.seg-ov \.seg-indi\s*\{[^}]*display:\s*none !important/.test(css));
+ok("表格表头去灰底改为轻量列头", css.includes(".data-table th") && css.includes("background: transparent !important"));
+ok("待办页作业轮播拉平为 info 式倒计时列表", css.includes('.explorer-panel[data-tab-page="tasks"] .tasks-flow-wrap') && css.includes(".hw-card::before") && css.includes("WebkitMaskImage" === "x" ? "x" : "-webkit-mask-image: none !important"));
 ok("所有布局重排规则都限定在主题作用域内", rules.every(([, sel]) => sel.split(",").every((p) => p.trim().startsWith(SCOPE))));
 
 
