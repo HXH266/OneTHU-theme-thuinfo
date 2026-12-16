@@ -145,6 +145,7 @@ ok("OneTHU 自有品牌字标按 info 风格染成主题紫", /\.brand-logo[\s\S
 ok("首页顶部显示 OneTHU 自有品牌字标（.thuinfo-home-head + 宿主 .brand-logo 结构）", theme.css.includes(".home-free .thuinfo-home-head") && /\.thuinfo-home-head \.brand-logo\s*\{[^}]*font-size:\s*28px/.test(theme.css) && /\.is-phone \.home-free \.thuinfo-home-head \.brand-logo\s*\{[^}]*font-size:\s*23px/.test(theme.css));
 const srcHomeBrand = readFileSync(new URL("./plugin.js", import.meta.url), "utf8");
 ok("首页字标沿用宿主 (One / THU) 五列标记，不引入额外图标素材", srcHomeBrand.includes("HOME_BRAND_HTML") && srcHomeBrand.includes('<span class="word"><i>O</i><i>n</i><i>e</i></span>') && srcHomeBrand.includes('<span class="u">T</span><span class="u">H</span><span class="u">U</span>') && srcHomeBrand.includes('logo.className = "brand-logo"'));
+ok("首页顶部右侧显示品牌语「清华万物 在此汇集」", srcHomeBrand.includes('HOME_TAGLINE = "清华万物 在此汇集"') && /\.thuinfo-home-head\s*\{[^}]*justify-content:\s*space-between/.test(theme.css) && /\.thuinfo-home-tagline\s*\{[^}]*color:\s*var\(--text-3\)/.test(theme.css) && /\.is-phone \.home-free \.thuinfo-home-tagline\s*\{[^}]*font-size:\s*12px/.test(theme.css));
 
 const srcPlugin = readFileSync(new URL("./plugin.js", import.meta.url), "utf8");
 ok("底栏选中态优先读当前可见面板 data-tab-page（覆盖全部作业等子页）", /data-tab-page/.test(srcPlugin) && /getClientRects/.test(srcPlugin));
@@ -178,7 +179,7 @@ ok("首页皮肤把快捷条改为白底描边胶囊", /\.oneshot-button\s*\{[^}
 ok("移动端把 OneShot 做成贴底标签栏（含课表页收起态）", /\.is-phone \.explorer-shell:not\(\.is-simple\) \.oneshot,[\s\S]*?bottom:\s*0 !important/.test(css) && css.includes('.oneshot.is-schedule .oneshot-slots-wrap'));
 ok("移动端隐藏标签页与 OneGO! 底部按钮", css.includes('.ex-bbar #ex-bbar-tabs-btn') && css.includes('.ex-bbar #ex-bbar-onego-btn') && /#ex-bbar-tabs-btn[\s\S]*?display:\s*none !important/.test(css));
 ok("移动端 OH 搜索胶囊改为平铺搜索条", css.includes('.ex-bbar .ex-bbar-center') && css.includes('.ex-bbar .ohx-capsule'));
-ok("移动端样式只作用于非简洁壳（.explorer-shell:not(.is-simple)）", rules.every(([, sel]) => sel.split(",").filter((p) => p.includes(".is-phone")).every((p) => p.includes(".explorer-shell:not(.is-simple)") || p.includes(".schedule-") || p.includes(".og-tabs") || p.includes(".seg-") || p.includes(".settings-") || p.includes(".thuinfo-home-head"))));
+ok("移动端样式只作用于非简洁壳（.explorer-shell:not(.is-simple)）", rules.every(([, sel]) => sel.split(",").filter((p) => p.includes(".is-phone")).every((p) => p.includes(".explorer-shell:not(.is-simple)") || p.includes(".schedule-") || p.includes(".og-tabs") || p.includes(".seg-") || p.includes(".settings-") || p.includes(".thuinfo-home-head") || p.includes(".thuinfo-home-tagline"))));
 ok("日程页隐藏竖向列线与今日列底色", /\.schedule-col\s*\{[^}]*border-left:\s*0 !important/.test(css) && /\.schedule-col\.is-today\s*\{[^}]*background:\s*transparent !important/.test(css));
 ok("日程页只保留整点横线（隐藏半小时线）", /\.schedule-grid-line\s*\{[^}]*display:\s*none !important/.test(css) && /\.schedule-grid-line\.is-hour\s*\{[^}]*display:\s*block !important/.test(css));
 ok("日程页隐藏当前时刻红线", /\.schedule-now\s*\{[^}]*display:\s*none !important/.test(css));

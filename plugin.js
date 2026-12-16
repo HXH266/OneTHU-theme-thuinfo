@@ -30,7 +30,7 @@ const HOME_SCOPE = SCOPE + "[data-og-scheme]";
 export const manifest = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.2.1",
+  version: "2.2.2",
   author: "HXH266",
   category: "theme",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
@@ -41,7 +41,7 @@ export const manifest = {
 export const theme = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.2.1",
+  version: "2.2.2",
   author: "HXH266",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
 
@@ -112,6 +112,8 @@ export const theme = {
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .thuinfo-home-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   min-height: 32px;
   padding: 2px 2px 14px;
 }
@@ -120,12 +122,25 @@ export const theme = {
   line-height: 1;
   color: var(--accent) !important;
 }
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .thuinfo-home-tagline {
+  flex: none;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  white-space: nowrap;
+}
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .home-free .thuinfo-home-head {
   min-height: 26px;
   padding: 0 2px 12px;
 }
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .home-free .thuinfo-home-head .brand-logo {
   font-size: 23px;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .home-free .thuinfo-home-tagline {
+  font-size: 12px;
+  letter-spacing: 0.06em;
 }
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .freeboard {
   position: static !important;
@@ -1501,23 +1516,34 @@ export default function activate() {
     lastSig = scheduleSig(timeline);
   }
 
-  /* ── 首页顶部：显示 OneTHU 自有品牌字标（与宿主 BrandLogo 同一套 .brand-logo 标记） ── */
+  /* ── 首页顶部：显示 OneTHU 自有品牌字标（与宿主 BrandLogo 同一套 .brand-logo 标记）+ 右侧品牌语 ── */
   const HOME_BRAND_HTML = '<span class="p">(</span><span class="word"><i>O</i><i>n</i><i>e</i></span><span></span><span class="p"> </span><span class="u">T</span><span class="u">H</span><span class="u">U</span><span class="p">)</span>';
+  const HOME_TAGLINE = "清华万物 在此汇集";
   function syncHomeBrand() {
     const wrap = document.querySelector(".home-free .freeboard-wrap");
     if (!wrap || typeof wrap.querySelector !== "function") return;
+    let head = null;
     for (const ch of wrap.children || []) {
-      if (ch.classList && ch.classList.contains("thuinfo-home-head")) return;
+      if (ch.classList && ch.classList.contains("thuinfo-home-head")) { head = ch; break; }
     }
     if (typeof document.createElement !== "function") return;
-    const head = document.createElement("div");
-    head.className = "thuinfo-home-head";
-    const logo = document.createElement("span");
-    logo.className = "brand-logo";
-    logo.setAttribute("aria-label", "OneTHU");
-    logo.innerHTML = HOME_BRAND_HTML;
-    head.appendChild(logo);
-    wrap.insertBefore(head, wrap.firstChild || null);
+    if (!head) {
+      head = document.createElement("div");
+      head.className = "thuinfo-home-head";
+      const logo = document.createElement("span");
+      logo.className = "brand-logo";
+      logo.setAttribute("aria-label", "OneTHU");
+      logo.innerHTML = HOME_BRAND_HTML;
+      head.appendChild(logo);
+      wrap.insertBefore(head, wrap.firstChild || null);
+    }
+    let tagline = head.querySelector(".thuinfo-home-tagline");
+    if (!tagline) {
+      tagline = document.createElement("span");
+      tagline.className = "thuinfo-home-tagline";
+      tagline.textContent = HOME_TAGLINE;
+      head.appendChild(tagline);
+    }
   }
 
   let syncRaf = 0;
