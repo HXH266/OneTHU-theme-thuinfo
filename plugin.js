@@ -10,10 +10,11 @@
  *   在系统深色时覆盖为 THUInfo 暗色调色板：无需安装两个插件，系统亮/暗切换自动跟随。
  *   亮色令牌直接写在 theme.vars 里；暗色覆盖在 css 末尾的 prefers-color-scheme 块里。
  *
- * 能力：零权限（permissions: []）。附加 activate 只做移动端体验补丁，不改宿主代码：
- *   1) 日程页上下滑不翻周，左右滑翻周（横向滚轮 / 鼠标横向拖动合成宿主横滑动画）；
- *   2) 移动端日程页把整段没课时间压缩成一条浅横线（--thuinfo-top / --thuinfo-h）；
- *   3) 底栏选中态：按当前可见面板的 data-tab-page 高亮入口（图标填充主题紫）。
+ * 能力：零权限（permissions: []）。附加 activate 只做轻量体验补丁，不改宿主代码：
+ *   1) 首页顶部显示 OneTHU 自有品牌字标（(One / THU)，沿用宿主 .brand-logo 样式，不使用 info 图标）；
+ *   2) 移动端日程页上下滑不翻周，左右滑翻周（横向滚轮 / 鼠标横向拖动合成宿主横滑动画）；
+ *   3) 移动端日程页把整段没课时间压缩成一条浅横线（--thuinfo-top / --thuinfo-h）；
+ *   4) 底栏选中态：按当前可见面板的 data-tab-page 高亮入口（图标填充主题紫）。
  */
 
 
@@ -29,7 +30,7 @@ const HOME_SCOPE = SCOPE + "[data-og-scheme]";
 export const manifest = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.2.0",
+  version: "2.2.1",
   author: "HXH266",
   category: "theme",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
@@ -40,7 +41,7 @@ export const manifest = {
 export const theme = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.2.0",
+  version: "2.2.1",
   author: "HXH266",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
 
@@ -106,6 +107,25 @@ export const theme = {
   margin: 0 auto;
   min-height: 0;
   padding: 8px 0 104px;
+}
+/* 首页顶部：OneTHU 自有品牌字标（(One / THU)）——沿用宿主 .brand-logo 排版，染主题紫 */
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .thuinfo-home-head {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 2px 2px 14px;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .thuinfo-home-head .brand-logo {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--accent) !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .home-free .thuinfo-home-head {
+  min-height: 26px;
+  padding: 0 2px 12px;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .home-free .thuinfo-home-head .brand-logo {
+  font-size: 23px;
 }
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .freeboard {
   position: static !important;
@@ -1240,12 +1260,13 @@ export const theme = {
 };
 
 /**
- * 主题附带的轻量运行时守卫（零权限、不改宿主代码，仅作用于 html.is-phone 移动端布局）：
- *   1) 日程页：纵向滚轮不再被宿主当作「翻周」——只截停宿主监听，不 preventDefault，保持原生上下滚动；
+ * 主题附带的轻量运行时守卫（零权限、不改宿主代码）：
+ *   0) 首页顶部：注入 OneTHU 自有品牌字标（沿用宿主 .brand-logo 结构，不使用 info 图标素材）；
+ *   1) 移动端日程页：纵向滚轮不再被宿主当作「翻周」——只截停宿主监听，不 preventDefault，保持原生上下滚动；
  *      翻周只走左右滑动（触屏原生横滑 + 横向滚轮 / 鼠标横向拖动合成同一个横向滑周动画）；
- *   2) 日程页：把整段没课的时间压缩成一条浅横线（参考 THUInfo：不浪费纵向空间），有课区间保持原比例；
- *   3) 底部标签栏选中态：按当前路由给首页 / 中间三项打上 thuinfo-tab-active（设置打开时由 CSS :has 高亮）。
- * 桌面端（非 is-phone）完全不介入。
+ *   2) 移动端日程页：把整段没课的时间压缩成一条浅横线（参考 THUInfo：不浪费纵向空间），有课区间保持原比例；
+ *   3) 移动端底部标签栏选中态：按当前路由给首页 / 中间三项打上 thuinfo-tab-active（设置打开时由 CSS :has 高亮）。
+ * 手势与课表重排只在 html.is-phone 下介入；首页字标桌面 / 移动端都显示。
  */
 export default function activate() {
   if (typeof window === "undefined" || typeof document === "undefined") return;
@@ -1480,12 +1501,31 @@ export default function activate() {
     lastSig = scheduleSig(timeline);
   }
 
+  /* ── 首页顶部：显示 OneTHU 自有品牌字标（与宿主 BrandLogo 同一套 .brand-logo 标记） ── */
+  const HOME_BRAND_HTML = '<span class="p">(</span><span class="word"><i>O</i><i>n</i><i>e</i></span><span></span><span class="p"> </span><span class="u">T</span><span class="u">H</span><span class="u">U</span><span class="p">)</span>';
+  function syncHomeBrand() {
+    const wrap = document.querySelector(".home-free .freeboard-wrap");
+    if (!wrap || typeof wrap.querySelector !== "function") return;
+    for (const ch of wrap.children || []) {
+      if (ch.classList && ch.classList.contains("thuinfo-home-head")) return;
+    }
+    if (typeof document.createElement !== "function") return;
+    const head = document.createElement("div");
+    head.className = "thuinfo-home-head";
+    const logo = document.createElement("span");
+    logo.className = "brand-logo";
+    logo.setAttribute("aria-label", "OneTHU");
+    logo.innerHTML = HOME_BRAND_HTML;
+    head.appendChild(logo);
+    wrap.insertBefore(head, wrap.firstChild || null);
+  }
+
   let syncRaf = 0;
   function scheduleSync() {
     if (syncRaf) return;
     syncRaf = requestAnimationFrame(() => {
       syncRaf = 0;
-      try { syncActiveTabs(); syncScheduleGaps(); } catch { /* 极简宿主 / 测试替身：跳过 */ }
+      try { syncHomeBrand(); syncActiveTabs(); syncScheduleGaps(); } catch { /* 极简宿主 / 测试替身：跳过 */ }
     });
   }
   const onRoute = () => scheduleSync();
@@ -1517,6 +1557,7 @@ export default function activate() {
       if (observer) observer.disconnect();
       if (syncRaf) cancelAnimationFrame(syncRaf);
       document.querySelectorAll(".thuinfo-tab-active").forEach((el) => el.classList.remove("thuinfo-tab-active"));
+      document.querySelectorAll(".thuinfo-home-head").forEach((el) => el.remove());
       clearScheduleCollapse(document.querySelector(".schedule-timeline"));
     },
   };

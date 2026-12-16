@@ -2,7 +2,7 @@
   "id": "onethu.theme.thuinfo",
   "kind": "js",
   "name": "THUInfo 主题",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "author": "HXH266",
   "category": "theme",
   "description": "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
