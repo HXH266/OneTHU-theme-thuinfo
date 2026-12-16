@@ -30,7 +30,7 @@ const HOME_SCOPE = SCOPE + "[data-og-scheme]";
 export const manifest = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.2.2",
+  version: "2.2.3",
   author: "HXH266",
   category: "theme",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
@@ -41,7 +41,7 @@ export const manifest = {
 export const theme = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.2.2",
+  version: "2.2.3",
   author: "HXH266",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
 
@@ -124,11 +124,11 @@ export const theme = {
 }
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .thuinfo-home-tagline {
   flex: none;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.08em;
-  color: var(--text-3);
+  color: var(--text-2);
   white-space: nowrap;
 }
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .home-free .thuinfo-home-head {
@@ -139,7 +139,7 @@ export const theme = {
   font-size: 23px;
 }
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .home-free .thuinfo-home-tagline {
-  font-size: 12px;
+  font-size: 15px;
   letter-spacing: 0.06em;
 }
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .freeboard {

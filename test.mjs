@@ -145,7 +145,7 @@ ok("OneTHU 自有品牌字标按 info 风格染成主题紫", /\.brand-logo[\s\S
 ok("首页顶部显示 OneTHU 自有品牌字标（.thuinfo-home-head + 宿主 .brand-logo 结构）", theme.css.includes(".home-free .thuinfo-home-head") && /\.thuinfo-home-head \.brand-logo\s*\{[^}]*font-size:\s*28px/.test(theme.css) && /\.is-phone \.home-free \.thuinfo-home-head \.brand-logo\s*\{[^}]*font-size:\s*23px/.test(theme.css));
 const srcHomeBrand = readFileSync(new URL("./plugin.js", import.meta.url), "utf8");
 ok("首页字标沿用宿主 (One / THU) 五列标记，不引入额外图标素材", srcHomeBrand.includes("HOME_BRAND_HTML") && srcHomeBrand.includes('<span class="word"><i>O</i><i>n</i><i>e</i></span>') && srcHomeBrand.includes('<span class="u">T</span><span class="u">H</span><span class="u">U</span>') && srcHomeBrand.includes('logo.className = "brand-logo"'));
-ok("首页顶部右侧显示品牌语「清华万物 在此汇集」", srcHomeBrand.includes('HOME_TAGLINE = "清华万物 在此汇集"') && /\.thuinfo-home-head\s*\{[^}]*justify-content:\s*space-between/.test(theme.css) && /\.thuinfo-home-tagline\s*\{[^}]*color:\s*var\(--text-3\)/.test(theme.css) && /\.is-phone \.home-free \.thuinfo-home-tagline\s*\{[^}]*font-size:\s*12px/.test(theme.css));
+ok("首页顶部右侧显示品牌语「清华万物 在此汇集」", srcHomeBrand.includes('HOME_TAGLINE = "清华万物 在此汇集"') && /\.thuinfo-home-head\s*\{[^}]*justify-content:\s*space-between/.test(theme.css) && /\.thuinfo-home-tagline\s*\{[^}]*color:\s*var\(--text-2\)/.test(theme.css) && /\.is-phone \.home-free \.thuinfo-home-tagline\s*\{[^}]*font-size:\s*15px/.test(theme.css));
 
 const srcPlugin = readFileSync(new URL("./plugin.js", import.meta.url), "utf8");
 ok("底栏选中态优先读当前可见面板 data-tab-page（覆盖全部作业等子页）", /data-tab-page/.test(srcPlugin) && /getClientRects/.test(srcPlugin));
