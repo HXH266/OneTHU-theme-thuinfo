@@ -27,13 +27,28 @@ const FONTS = {
 const SCOPE = ':root[data-theme="onethu.theme.thuinfo"]';
 const HOME_SCOPE = SCOPE + "[data-og-scheme]";
 
+/* 移动端底栏中间三项的可选入口（来自宿主 OneShot 快捷栏的常用项） */
+const BOTTOM_MID_OPTIONS = [
+  { value: "page:learn-assignments", label: "全部作业" },
+  { value: "page:plugin:onethu.class-affairs:main", label: "班级" },
+  { value: "page:schedule", label: "课表" },
+  { value: "page:learn", label: "学习" },
+  { value: "page:trace", label: "寻迹" },
+];
+
 export const manifest = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.3.0",
+  version: "2.4.0",
   author: "HXH266",
   category: "theme",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
+  // 移动端底栏中间三项可在插件设置里选择（复用宿主 OneShot 快捷入口，不改宿主配置）
+  settings: [
+    { key: "bottomMid1", label: "底栏中间第 1 项", type: "select", default: "page:learn-assignments", options: BOTTOM_MID_OPTIONS },
+    { key: "bottomMid2", label: "底栏中间第 2 项", type: "select", default: "page:plugin:onethu.class-affairs:main", options: BOTTOM_MID_OPTIONS },
+    { key: "bottomMid3", label: "底栏中间第 3 项", type: "select", default: "page:schedule", options: BOTTOM_MID_OPTIONS },
+  ],
   // 主题插件不需要任何能力：没有 ctx、没有命令、没有网络与存储访问
   permissions: [],
 };
@@ -41,7 +56,7 @@ export const manifest = {
 export const theme = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.3.0",
+  version: "2.4.0",
   author: "HXH266",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
 
@@ -954,23 +969,43 @@ export const theme = {
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) > .explorer-content.is-home-canvas {
   padding-top: calc(var(--og-safe-top, 0px) + 10px) !important;
 }
-/* OneShot 只保留中间 3 个，列位与左右两端对齐成 5 等分底栏 */
-:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button:nth-child(1),
-:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button:nth-child(5),
-:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button:nth-child(1),
-:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button:nth-child(5) {
+/* OneShot 只保留中间 3 个（由插件 JS 按插件设置写入 data-thuinfo-slot；无设置时默认取第 2/3/4 项） */
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button[data-thuinfo-slot="off"],
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button[data-thuinfo-slot="off"] {
   display: none !important;
 }
-:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button:nth-child(2),
-:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button:nth-child(2) {
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button[data-thuinfo-slot="1"],
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button[data-thuinfo-slot="1"] {
+  display: flex !important;
   grid-column: 2 !important;
 }
-:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button:nth-child(3),
-:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button:nth-child(3) {
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button[data-thuinfo-slot="2"],
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button[data-thuinfo-slot="2"] {
+  display: flex !important;
   grid-column: 3 !important;
 }
-:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button:nth-child(4),
-:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button:nth-child(4) {
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button[data-thuinfo-slot="3"],
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button[data-thuinfo-slot="3"] {
+  display: flex !important;
+  grid-column: 4 !important;
+}
+/* 兜底：JS 尚未同步属性时仍按宿主 OneShot 第 2/3/4 项显示 */
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button:not([data-thuinfo-slot]):nth-child(1),
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button:not([data-thuinfo-slot]):nth-child(5),
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button:not([data-thuinfo-slot]):nth-child(1),
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button:not([data-thuinfo-slot]):nth-child(5) {
+  display: none !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button:not([data-thuinfo-slot]):nth-child(2),
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button:not([data-thuinfo-slot]):nth-child(2) {
+  grid-column: 2 !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button:not([data-thuinfo-slot]):nth-child(3),
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button:not([data-thuinfo-slot]):nth-child(3) {
+  grid-column: 3 !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot > .oneshot-button:not([data-thuinfo-slot]):nth-child(4),
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .explorer-shell:not(.is-simple) .oneshot-slots > .oneshot-button:not([data-thuinfo-slot]):nth-child(4) {
   grid-column: 4 !important;
 }
 
@@ -1415,6 +1450,49 @@ export default function activate() {
       return Array.isArray(a) ? a : [];
     } catch { return []; }
   }
+  /* ── 移动端底栏中间三项：读取插件设置（未设置则默认 全部作业 / 班级 / 课表），复用宿主 OneShot 按钮 ── */
+  const BOTTOM_MID_DEFAULT = ["page:learn-assignments", "page:plugin:onethu.class-affairs:main", "page:schedule"];
+  function readBottomMidSettings() {
+    try {
+      const list = JSON.parse(localStorage.getItem("onethu.plugins.v1") || "[]");
+      const rec = Array.isArray(list) ? list.find((r) => r && r.manifest && r.manifest.id === "onethu.theme.thuinfo") : null;
+      const st = rec && rec.settings && typeof rec.settings === "object" ? rec.settings : {};
+      return [0, 1, 2].map((i) => {
+        const v = String(st["bottomMid" + (i + 1)] || "");
+        return BOTTOM_MID_OPTIONS.some((o) => o.value === v) ? v : BOTTOM_MID_DEFAULT[i];
+      });
+    } catch { return BOTTOM_MID_DEFAULT.slice(); }
+  }
+  function syncBottomSlots() {
+    if (!isPhone()) {
+      document.querySelectorAll(".oneshot .oneshot-button[data-thuinfo-slot]").forEach((b) => b.removeAttribute("data-thuinfo-slot"));
+      return;
+    }
+    const slots = readSlots();
+    const desired = readBottomMidSettings();
+    document.querySelectorAll(".oneshot, .oneshot-slots").forEach((parent) => {
+      const btns = Array.prototype.filter.call(parent.children || [], (ch) => ch && ch.classList && ch.classList.contains("oneshot-button"));
+      if (!btns.length) return;
+      const used = new Set();
+      const pick = [null, null, null];
+      desired.forEach((id, i) => {
+        const idx = slots.indexOf(id);
+        if (idx >= 0 && btns[idx] && !used.has(idx)) { pick[i] = idx; used.add(idx); }
+      });
+      /* 所选入口不在当前 OneShot 五项里时，回退到该位置原本的 OneShot 项（第 2/3/4 项） */
+      desired.forEach((id, i) => {
+        if (pick[i] !== null) return;
+        const fallbackIdx = Math.min(btns.length - 1, i + 1);
+        let idx = btns[fallbackIdx] && !used.has(fallbackIdx) ? fallbackIdx : -1;
+        if (idx < 0) for (let k = 0; k < btns.length; k++) if (!used.has(k)) { idx = k; break; }
+        if (idx >= 0) { pick[i] = idx; used.add(idx); }
+      });
+      btns.forEach((btn, idx) => {
+        const order = pick.indexOf(idx);
+        btn.setAttribute("data-thuinfo-slot", order >= 0 ? String(order + 1) : "off");
+      });
+    });
+  }
   function currentPage() {
     /* 优先读当前可见面板的 data-tab-page：像「全部作业(learn-assignments)」这类子页面 hash 可能仍是 #/learn */
     const panels = document.querySelectorAll(".explorer-panel[data-tab-page]");
@@ -1431,6 +1509,7 @@ export default function activate() {
   function syncActiveTabs() {
     if (!isPhone()) {
       document.querySelectorAll(".thuinfo-tab-active").forEach((el) => el.classList.remove("thuinfo-tab-active"));
+      document.querySelectorAll(".oneshot .oneshot-button[data-thuinfo-slot]").forEach((b) => b.removeAttribute("data-thuinfo-slot"));
       return;
     }
     const page = currentPage();
@@ -1619,7 +1698,7 @@ export default function activate() {
     if (syncRaf) return;
     syncRaf = requestAnimationFrame(() => {
       syncRaf = 0;
-      try { syncHomeBrand(); syncActiveTabs(); syncScheduleGaps(); } catch { /* 极简宿主 / 测试替身：跳过 */ }
+      try { syncHomeBrand(); syncBottomSlots(); syncActiveTabs(); syncScheduleGaps(); } catch { /* 极简宿主 / 测试替身：跳过 */ }
     });
   }
   const onRoute = () => scheduleSync();
@@ -1651,6 +1730,7 @@ export default function activate() {
       if (observer) observer.disconnect();
       if (syncRaf) cancelAnimationFrame(syncRaf);
       document.querySelectorAll(".thuinfo-tab-active").forEach((el) => el.classList.remove("thuinfo-tab-active"));
+      document.querySelectorAll(".oneshot .oneshot-button[data-thuinfo-slot]").forEach((b) => b.removeAttribute("data-thuinfo-slot"));
       document.querySelectorAll(".thuinfo-home-head").forEach((el) => el.remove());
       clearScheduleCollapse(document.querySelector(".schedule-timeline"));
     },

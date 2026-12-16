@@ -1,6 +1,6 @@
 {
   "name": "onethu-theme-thuinfo",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "description": "OneTHU 主题插件：THUInfo 主题（单插件 · 自动明暗）",

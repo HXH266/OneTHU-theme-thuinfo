@@ -2,10 +2,96 @@
   "id": "onethu.theme.thuinfo",
   "kind": "js",
   "name": "THUInfo 主题",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "author": "HXH266",
   "category": "theme",
   "description": "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
+  "settings": [
+    {
+      "key": "bottomMid1",
+      "label": "底栏中间第 1 项",
+      "type": "select",
+      "default": "page:learn-assignments",
+      "options": [
+        {
+          "value": "page:learn-assignments",
+          "label": "全部作业"
+        },
+        {
+          "value": "page:plugin:onethu.class-affairs:main",
+          "label": "班级"
+        },
+        {
+          "value": "page:schedule",
+          "label": "课表"
+        },
+        {
+          "value": "page:learn",
+          "label": "学习"
+        },
+        {
+          "value": "page:trace",
+          "label": "寻迹"
+        }
+      ]
+    },
+    {
+      "key": "bottomMid2",
+      "label": "底栏中间第 2 项",
+      "type": "select",
+      "default": "page:plugin:onethu.class-affairs:main",
+      "options": [
+        {
+          "value": "page:learn-assignments",
+          "label": "全部作业"
+        },
+        {
+          "value": "page:plugin:onethu.class-affairs:main",
+          "label": "班级"
+        },
+        {
+          "value": "page:schedule",
+          "label": "课表"
+        },
+        {
+          "value": "page:learn",
+          "label": "学习"
+        },
+        {
+          "value": "page:trace",
+          "label": "寻迹"
+        }
+      ]
+    },
+    {
+      "key": "bottomMid3",
+      "label": "底栏中间第 3 项",
+      "type": "select",
+      "default": "page:schedule",
+      "options": [
+        {
+          "value": "page:learn-assignments",
+          "label": "全部作业"
+        },
+        {
+          "value": "page:plugin:onethu.class-affairs:main",
+          "label": "班级"
+        },
+        {
+          "value": "page:schedule",
+          "label": "课表"
+        },
+        {
+          "value": "page:learn",
+          "label": "学习"
+        },
+        {
+          "value": "page:trace",
+          "label": "寻迹"
+        }
+      ]
+    }
+  ],
   "entry": "plugin.js",
   "permissions": []
 }

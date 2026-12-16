@@ -63,6 +63,10 @@ eq("manifest.json 与模块清单 name 一致", manifestJson.name, manifest.name
 eq("manifest.json 与模块清单 version 一致", manifestJson.version, manifest.version);
 eq("manifest.json 声明 theme 类别", manifestJson.category, "theme");
 eq("manifest.json 入口为 plugin.js", manifestJson.entry, "plugin.js");
+eq("插件设置声明底栏中间三项", (manifest.settings || []).map((f) => f.key), ["bottomMid1", "bottomMid2", "bottomMid3"]);
+ok("底栏中间三项默认 = 全部作业 / 班级 / 课表", JSON.stringify((manifest.settings || []).map((f) => f.default)) === JSON.stringify(["page:learn-assignments", "page:plugin:onethu.class-affairs:main", "page:schedule"]));
+ok("底栏设置项为下拉选择并提供 5 个常用入口", (manifest.settings || []).every((f) => f.type === "select" && Array.isArray(f.options) && f.options.length === 5 && f.options.some((o) => o.label === "全部作业") && f.options.some((o) => o.label === "班级") && f.options.some((o) => o.label === "课表")));
+eq("manifest.json 设置项与模块清单一致", manifestJson.settings, manifest.settings);
 
 /* ── theme 定义 ── */
 eq("theme.id 与清单一致", theme.id, manifest.id);
@@ -149,6 +153,7 @@ ok("首页顶部右侧显示品牌语「清华万物 在此汇集」与 ONETHU �
 
 const srcPlugin = readFileSync(new URL("./plugin.js", import.meta.url), "utf8");
 ok("底栏选中态优先读当前可见面板 data-tab-page（覆盖全部作业等子页）", /data-tab-page/.test(srcPlugin) && /getClientRects/.test(srcPlugin));
+ok("底栏中间三项按插件设置动态排布（读取底部设置，0 权限）", srcPlugin.includes("syncBottomSlots") && srcPlugin.includes("readBottomMidSettings") && srcPlugin.includes("bottomMid") && srcPlugin.includes("onethu.plugins.v1") && srcPlugin.includes("data-thuinfo-slot"));
 /* ── 附加 CSS 的作用域与首页皮肤 ── */
 const SCOPE = `:root[data-theme="${theme.id}"]`;
 const css = theme.css ?? "";
@@ -194,7 +199,8 @@ ok("移动端日程页可上下滚动", /\.is-phone \.schedule-timeline\s*\{[^}]
 ok("移动端日程主体加高并吸顶星期表头", /\.is-phone \.schedule-body\s*\{[^}]*height:\s*var\(--thuinfo-sched-h/.test(css) && /\.is-phone \.schedule-day-head\s*\{[^}]*position:\s*sticky !important/.test(css));
 ok("移动端底栏最左为首页、最右为设置", css.includes('> .ex-tb-home-mark::after') && css.includes('content: "首页"') && css.includes('button:not(.ex-tb-home-mark)::before') && css.includes('content: "设置"'));
 ok("设置标签用 ::before，不占用宿主 .og-btn::after 状态层", !css.includes('button:not(.ex-tb-home-mark)::after'));
-ok("移动端底栏中间只保留 3 个快捷入口（隐藏第 1 / 第 5 个）", css.includes('.oneshot > .oneshot-button:nth-child(1)') && css.includes('.oneshot > .oneshot-button:nth-child(5)') && css.includes('.oneshot-slots > .oneshot-button:nth-child(5)'));
+ok("移动端底栏中间只保留 3 个快捷入口（data-thuinfo-slot=off 隐藏其余）", css.includes('.oneshot > .oneshot-button[data-thuinfo-slot="off"]') && css.includes('.oneshot-slots > .oneshot-button[data-thuinfo-slot="off"]') && /\[data-thuinfo-slot="1"\]\s*\{[^}]*grid-column:\s*2 !important/.test(css) && /\[data-thuinfo-slot="2"\]\s*\{[^}]*grid-column:\s*3 !important/.test(css) && /\[data-thuinfo-slot="3"\]\s*\{[^}]*grid-column:\s*4 !important/.test(css));
+ok("未同步设置时回退到宿主 OneShot 第 2/3/4 项", css.includes('.oneshot > .oneshot-button:not([data-thuinfo-slot]):nth-child(1)') && css.includes('.oneshot > .oneshot-button:not([data-thuinfo-slot]):nth-child(5)') && css.includes('.oneshot-slots > .oneshot-button:not([data-thuinfo-slot]):nth-child(5)'));
 ok("移动端隐藏顶栏占位并让内容上移", /\.is-phone \.explorer-shell:not\(\.is-simple\) > \.explorer-topbar\s*\{[^}]*height:\s*0 !important/.test(css) && /\.is-phone \.explorer-shell:not\(\.is-simple\) > \.explorer-content\s*\{[^}]*padding-top:\s*calc\(var\(--og-safe-top/.test(css));
 ok("移动端分段导航条单行横滑且选中态实心紫", css.includes(".og-tabs.og-tabs--segmented") && css.includes("flex-wrap: nowrap !important") && css.includes("> .og-tabs-indicator") && css.includes("background: var(--accent) !important"));
 ok("其他页面使用 info 式无描边白卡（12px 圆角）", css.includes(".explorer-panel:not(.is-home-canvas) .og-surface.og-card") && css.includes("border-color: transparent !important") && css.includes("border-radius: 12px !important"));
