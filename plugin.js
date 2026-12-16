@@ -30,7 +30,7 @@ const HOME_SCOPE = SCOPE + "[data-og-scheme]";
 export const manifest = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.2.3",
+  version: "2.3.0",
   author: "HXH266",
   category: "theme",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
@@ -41,7 +41,7 @@ export const manifest = {
 export const theme = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.2.3",
+  version: "2.3.0",
   author: "HXH266",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
 
@@ -110,33 +110,88 @@ export const theme = {
 }
 /* 首页顶部：OneTHU 自有品牌字标（(One / THU)）——沿用宿主 .brand-logo 排版，染主题紫 */
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .thuinfo-home-head {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 32px;
-  padding: 2px 2px 14px;
+  gap: 16px;
+  min-height: 64px;
+  margin-bottom: 16px;
+  padding: 16px 20px 16px 22px;
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(139, 85, 228, 0.16) 0%, rgba(139, 85, 228, 0) 58%),
+    linear-gradient(135deg, var(--surface) 0%, color-mix(in srgb, var(--accent) 7%, var(--surface)) 100%);
+  border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
+  overflow: hidden;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .thuinfo-home-head::after {
+  content: "";
+  position: absolute;
+  right: -34px;
+  top: -54px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 18px solid color-mix(in srgb, var(--accent) 12%, transparent);
+  pointer-events: none;
 }
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .thuinfo-home-head .brand-logo {
-  font-size: 28px;
+  position: relative;
+  z-index: 1;
+  font-size: 30px;
   line-height: 1;
   color: var(--accent) !important;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .thuinfo-home-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  min-width: 0;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .thuinfo-home-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+  opacity: 0.85;
 }
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .thuinfo-home-tagline {
   flex: none;
   font-size: 16px;
-  font-weight: 500;
-  line-height: 1.4;
+  font-weight: 600;
+  line-height: 1.35;
   letter-spacing: 0.08em;
-  color: var(--text-2);
+  color: var(--text-1);
   white-space: nowrap;
 }
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .home-free .thuinfo-home-tagline::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-top: 7px;
+  margin-left: auto;
+  border-radius: 1px;
+  background: linear-gradient(90deg, rgba(139, 85, 228, 0), var(--accent));
+}
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .home-free .thuinfo-home-head {
-  min-height: 26px;
-  padding: 0 2px 12px;
+  min-height: 0;
+  margin-bottom: 14px;
+  padding: 14px 16px 14px 18px;
+  border-radius: 18px;
 }
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .home-free .thuinfo-home-head .brand-logo {
-  font-size: 23px;
+  font-size: 24px;
+}
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .home-free .thuinfo-home-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.2em;
 }
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .home-free .thuinfo-home-tagline {
   font-size: 15px;
@@ -1516,8 +1571,9 @@ export default function activate() {
     lastSig = scheduleSig(timeline);
   }
 
-  /* ── 首页顶部：显示 OneTHU 自有品牌字标（与宿主 BrandLogo 同一套 .brand-logo 标记）+ 右侧品牌语 ── */
+  /* ── 首页顶部：OneTHU 自有品牌字标（与宿主 BrandLogo 同一套 .brand-logo 标记）+ 右侧品牌语卡头 ── */
   const HOME_BRAND_HTML = '<span class="p">(</span><span class="word"><i>O</i><i>n</i><i>e</i></span><span></span><span class="p"> </span><span class="u">T</span><span class="u">H</span><span class="u">U</span><span class="p">)</span>';
+  const HOME_EYEBROW = "ONETHU";
   const HOME_TAGLINE = "清华万物 在此汇集";
   function syncHomeBrand() {
     const wrap = document.querySelector(".home-free .freeboard-wrap");
@@ -1537,13 +1593,25 @@ export default function activate() {
       head.appendChild(logo);
       wrap.insertBefore(head, wrap.firstChild || null);
     }
+    let meta = head.querySelector(".thuinfo-home-meta");
+    if (!meta) {
+      meta = document.createElement("div");
+      meta.className = "thuinfo-home-meta";
+      head.appendChild(meta);
+    }
+    if (!meta.querySelector(".thuinfo-home-eyebrow")) {
+      const eyebrow = document.createElement("span");
+      eyebrow.className = "thuinfo-home-eyebrow";
+      eyebrow.textContent = HOME_EYEBROW;
+      meta.insertBefore(eyebrow, meta.firstChild || null);
+    }
     let tagline = head.querySelector(".thuinfo-home-tagline");
     if (!tagline) {
       tagline = document.createElement("span");
       tagline.className = "thuinfo-home-tagline";
       tagline.textContent = HOME_TAGLINE;
-      head.appendChild(tagline);
     }
+    if (tagline.parentElement !== meta) meta.appendChild(tagline);
   }
 
   let syncRaf = 0;
