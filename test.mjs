@@ -3,7 +3,7 @@
  *   - 清单 / 主题定义一致性与令牌名合法性（tokens.css 设计令牌白名单）
  *   - 亮色调色板保真（与 thu-info-app light.ts 原值逐项比对）
  *   - 自动暗色：prefers-color-scheme 块覆盖关键令牌、骨架屏、色板值
- *   - WCAG 对比度阈值、字体栈、logo 安全性与附加 CSS 作用域
+ *   - WCAG 对比度阈值、字体栈、不使用 info 图标素材、CSS 作用域
  *   - 移动端守卫激活函数（纵向滚轮不翻周、底栏选中态数据源、空白时段压缩）
  * 跑法：node test.mjs
  */
@@ -138,11 +138,10 @@ ok("自动暗色覆盖全部文字/面/线语义角色", ["--og-surface-0","--og
 ok("fonts.ui 是系统字体栈", /-apple-system/.test(theme.fonts.ui) && /PingFang SC/.test(theme.fonts.ui) && /Roboto/.test(theme.fonts.ui) && /sans-serif/.test(theme.fonts.ui));
 ok("fonts.mono 是等宽栈", /monospace/.test(theme.fonts.mono));
 
-/* ── 品牌 logo ── */
-ok("logo 是 inline SVG", theme.logo.includes("<svg") && theme.logo.includes("</svg>"));
-ok("logo viewBox 40×40（与 IconMain 同坐标）", theme.logo.includes('viewBox="0 0 40 40"'));
-ok("logo 带 THUInfo 品牌紫 #A652CB", theme.logo.includes("#A652CB"));
-ok("logo 无脚本 / 外链", !/<script|href=|xlink:href|on\w+=/i.test(theme.logo));
+/* ── 图标策略：不使用 info 的图标素材，保留 OneTHU 自有品牌字标并染成主题紫 ── */
+ok("不使用 THUInfo 图标素材（theme.logo 未设置）", !theme.logo);
+ok("不含 THUInfo 图标路径 / 品牌紫 #A652CB", !(theme.css||"").includes("#A652CB") && !readFileSync(new URL("./plugin.js", import.meta.url), "utf8").includes("#A652CB"));
+ok("OneTHU 自有品牌字标按 info 风格染成主题紫", /\.brand-logo[\s\S]*?\{[^}]*color:\s*var\(--accent\) !important/.test(theme.css));
 
 const srcPlugin = readFileSync(new URL("./plugin.js", import.meta.url), "utf8");
 ok("底栏选中态优先读当前可见面板 data-tab-page（覆盖全部作业等子页）", /data-tab-page/.test(srcPlugin) && /getClientRects/.test(srcPlugin));

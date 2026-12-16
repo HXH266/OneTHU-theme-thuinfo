@@ -16,13 +16,6 @@
  *   3) 底栏选中态：按当前可见面板的 data-tab-page 高亮入口（图标填充主题紫）。
  */
 
-const LOGO = `<svg viewBox="0 0 40 40" width="1.5em" height="1.5em" fill="none" aria-hidden="true">
-  <rect width="40" height="40" rx="9" fill="#A652CB"/>
-  <path d="M11.207 11.6616C11.207 11.6616 15.5389 13.9139 17.424 16.0243C18.3729 17.0865 19.0962 18.2537 19.0962 19.716C19.0962 21.1784 19.0962 22.2999 19.0962 22.2999" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2.83688" stroke-linecap="round"/>
-  <path d="M28.7422 11.6616C28.7422 11.6616 24.4103 13.9139 22.5252 16.0243C21.5763 17.0865 20.853 18.2537 20.853 19.716C20.853 21.1784 20.853 22.2999 20.853 22.2999" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2.83688" stroke-linecap="round"/>
-  <path d="M20.0006 8.40359V25.7086" stroke="#FFFFFF" stroke-width="4.68085" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M15.2402 24.9014L19.859 31.4186L24.6553 24.9014" stroke="#FFFFFF" stroke-width="4.11347" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>`;
 
 /** 与 React Native 在 iOS / Android 上的默认系统字体对齐（info APP 未内嵌自定义字体）。 */
 const FONTS = {
@@ -36,7 +29,7 @@ const HOME_SCOPE = SCOPE + "[data-og-scheme]";
 export const manifest = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.1.0",
+  version: "2.2.0",
   author: "HXH266",
   category: "theme",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
@@ -47,7 +40,7 @@ export const manifest = {
 export const theme = {
   id: "onethu.theme.thuinfo",
   name: "THUInfo 主题",
-  version: "2.1.0",
+  version: "2.2.0",
   author: "HXH266",
   description: "对齐清华信息助手 THUInfo（thu-info-app）的自动明暗主题：THUInfo 紫、灰底白卡、首页日程概览 + 倒计时提醒、极简网格线日程页、移动端底栏与横向滑周手势；同一主题按系统明暗自动切换亮 / 暗配色。",
 
@@ -104,10 +97,6 @@ export const theme = {
     },
 
   fonts: FONTS,
-
-  /* 品牌标识：复刻 thu-info-app 的 IconMain / 启动图标（#A652CB 紫底 + 白色下行箭头 +
-     半透明浅紫侧枝）。颜色写死以保持与 info APP 图标一致，不跟随 currentColor。 */
-  logo: LOGO,
 
   /* 附加 CSS：全部以主题 id 限定作用域；末尾 @media (prefers-color-scheme: dark) 为自动暗色覆盖。 */
   css: `
@@ -1151,6 +1140,13 @@ export const theme = {
 :root[data-theme="onethu.theme.thuinfo"][data-og-scheme].is-phone .settings-panel .settings-seg-item.is-active {
   background: var(--accent) !important;
   color: #FFFFFF !important;
+}
+
+/* ── OneTHU 自有图标 info 化：保留 OneTHU 品牌字标，不使用 info 的图标素材；
+   字标与线性图标统一主题紫，底栏选中态填充主题紫（参考 info 的选中填充效果） ── */
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .brand-logo,
+:root[data-theme="onethu.theme.thuinfo"][data-og-scheme] .slogan .brand-logo {
+  color: var(--accent) !important;
 }
 
   @media (prefers-color-scheme: dark) {

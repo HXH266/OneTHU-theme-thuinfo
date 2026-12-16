@@ -2,11 +2,12 @@
 
 > 对齐清华信息助手 **THUInfo**（[thu-info-community/thu-info-app](https://github.com/thu-info-community/thu-info-app)）的自动明暗主题：单插件、零权限，安装即用。
 
-配色逐项取自 `apps/thu-info-app/src/assets/colors/light.ts` 与 `dark.ts`；图标标识复刻自 `IconMain.tsx` / 启动图标（`#A652CB` 紫底 + 白色下行箭头 + 半透明浅紫侧枝）。
+配色逐项取自 `apps/thu-info-app/src/assets/colors/light.ts` 与 `dark.ts`。本插件**不使用 THUInfo 的图标 / logo 素材**：OneTHU 自有的 `(One THU)` 品牌字标与线性图标全部保留，并按 info 风格统一着色（主题紫，底栏选中态填充主题紫）。
 
 ## 特性
 
-- **THUInfo 配色**：品牌紫 `#8B55E4`（`themePurple`）、主色 `#671E7F`、页面底 `#F6F6F6`、纯白卡片、`12px` 圆角、系统字体栈与 THUInfo 图标。
+- **THUInfo 配色**：品牌紫 `#8B55E4`（`themePurple`）、主色 `#671E7F`、页面底 `#F6F6F6`、纯白卡片、`12px` 圆角、系统字体栈。
+- **OneTHU 图标 info 化**：保留 OneTHU 自有图标与 `(One THU)` 品牌字标，不引入 THUInfo 图标素材；字标染成主题紫，底栏选中项图标填充主题紫（描边保持深色，参考 info 的选中填充效果）。
 - **自动明暗（单插件双配色）**：同一个主题 id（`onethu.theme.thuinfo`）在系统深色模式下通过 `@media (prefers-color-scheme: dark)` 切换为 THUInfo 暗色调色板（`#000000` 页面底 / `#222222` 卡片 / `#CCCCCC` 正文），无需安装亮色、暗色两个插件。
   > 说明：当前 OneTHU 插件加载器一个插件只稳定保留一个主题 id，因此采用「单主题 + `prefers-color-scheme`」实现自动亮 / 暗，而不是同一插件声明两个可选主题。
 - **首页（完整模式）**：重排为 THUInfo 式居中卡片流 —— 常用功能 5 列宫格；「日程概览 + 倒计时提醒」合并为一张卡片（紫色标题、4px 课程彩条、16px 粗体课名、右侧等宽时间 / 截止日期）；通知公告列表；收起时钟、问候语、天气、空状态等干扰卡片；不显示校园卡余额。
@@ -30,7 +31,7 @@
 
 - `plugin.js`：插件本体（`manifest` + `theme` + 默认导出 `activate`，单文件 ES 模块）
 - `manifest.json`：与模块内 `manifest` 一致的清单（文件夹 / 压缩包导入用）
-- `test.mjs`：离线自检（`node test.mjs`，435 项断言：清单、令牌白名单、light.ts 原值保真、自动暗色覆盖、对比度、logo、CSS 作用域、手势守卫）
+- `test.mjs`：离线自检（`node test.mjs`，436 项断言：清单、令牌白名单、light.ts 原值保真、自动暗色覆盖、对比度、不使用 info 图标素材、CSS 作用域、手势守卫）
 - `MARKET-ENTRY.json`：OneTHU-Market `registry.json` 待追加条目模板
 - `package.json`、`LICENSE`（MIT）
 
@@ -58,6 +59,6 @@
 
 ## 边界与致谢
 
-- 配色数值与图标标识来自 [thu-info-app](https://github.com/thu-info-community/thu-info-app)；本插件为社区主题复刻，与 THUInfo 官方无关。如不需要图标替换，删除 `plugin.js` 中的 `logo` 字段即可。
+- 配色数值来自 [thu-info-app](https://github.com/thu-info-community/thu-info-app)；未使用其图标 / logo 素材，界面图标与品牌字标均为 OneTHU 自有。本插件为社区主题复刻，与 THUInfo 官方无关。
 - 首页 / 日程页 / 移动端样式依赖 OneTHU 现阶段的 `.home-free`、`.schedule-*`、`.oneshot-*` 等内部结构；宿主未来大改 DOM 时可能需要同步微调 CSS。
 - 本插件原创代码以 MIT 许可发布（见 [LICENSE](./LICENSE)）。
